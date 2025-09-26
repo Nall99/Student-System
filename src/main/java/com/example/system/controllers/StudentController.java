@@ -18,21 +18,26 @@ public class StudentController {
     private StudentService studentService;
 
     @PostMapping("/")
-    public ResponseEntity<StudentModel> register(@RequestBody StudentModel studentModel){
+    public ResponseEntity<String> register(@RequestBody StudentModel studentModel){
         try{
-            StudentModel student = this.studentService.register(studentModel);
-            return new ResponseEntity<StudentModel>(student, HttpStatus.CREATED);
+            if (studentModel.getGrade() > 10 || studentModel.getGrade() < 0){
+                return new ResponseEntity<>("The student's grade must be between 0 and 10", HttpStatus.BAD_REQUEST);
+            }
+            String message = this.studentService.register(studentModel);
+            return new ResponseEntity<String>(message, HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
         }
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<StudentModel> update(@PathVariable Long id, @RequestBody StudentModel studentModel){
+    public ResponseEntity<String> update(@PathVariable Long id, @RequestBody StudentModel studentModel){
         try{
-            StudentModel student = this.studentService.update(id, studentModel);
-
-            return new ResponseEntity<StudentModel>(student, HttpStatus.OK);
+            if (studentModel.getGrade() > 10 || studentModel.getGrade() < 0){
+                return new ResponseEntity<>("The student's grade must be between 0 and 10", HttpStatus.BAD_REQUEST);
+            }
+            String message = this.studentService.update(id, studentModel);
+            return new ResponseEntity<String>(message, HttpStatus.OK);
         } catch (Exception e){
             return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
         }

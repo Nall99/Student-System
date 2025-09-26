@@ -11,18 +11,21 @@ import java.util.stream.Collectors;
 
 @Service
 public class StudentService {
+
     @Autowired
     private StudentRepository studentRepository;
 
-    public StudentModel register(StudentModel studentModel){
-        return this.studentRepository.save(studentModel);
+    public String register(StudentModel studentModel){
+        this.studentRepository.save(studentModel);
+        return "Student registered!";
     }
 
-    public StudentModel update(Long id, StudentModel updateStudentModel){
+    public String update(Long id, StudentModel updateStudentModel){
         Optional<StudentModel> student = this.studentRepository.findById(id);
         if (student.isPresent()){
             updateStudentModel.setId(id);
-            return this.studentRepository.save(updateStudentModel);
+            this.studentRepository.save(updateStudentModel);
+            return "Student updated!";
         }
         return null;
     }
@@ -31,7 +34,7 @@ public class StudentService {
         Optional<StudentModel> student = this.studentRepository.findById(id);
         if (student.isPresent()){
             this.studentRepository.delete((student.get()));
-            return "Student deleted succelly!!";
+            return "Student deleted successfully!";
         }
         return null;
     }

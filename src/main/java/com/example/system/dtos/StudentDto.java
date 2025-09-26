@@ -16,11 +16,11 @@ public record StudentDto(Long id,
                 student.getId(),
                 student.getName(),
                 student.getGrade(),
-                calculateFirstNonRepeatingLetter(student.getName())
+                getFirstNonRepeatingLetter(student.getName())
         );
     }
 
-    private static Character calculateFirstNonRepeatingLetter(String name){
+    private static Character getFirstNonRepeatingLetter(String name){
         name = name.toLowerCase();
         Map<Character, Integer> freq = new HashMap();
         for (char c : name.toCharArray()){

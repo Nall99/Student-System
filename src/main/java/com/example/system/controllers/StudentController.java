@@ -1,5 +1,6 @@
 package com.example.system.controllers;
 
+import com.example.system.dtos.StudentDto;
 import com.example.system.models.StudentModel;
 import com.example.system.services.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,7 @@ public class StudentController {
     public ResponseEntity<StudentModel> update(@PathVariable Long id, @RequestBody StudentModel studentModel){
         try{
             StudentModel student = this.studentService.update(id, studentModel);
+
             return new ResponseEntity<StudentModel>(student, HttpStatus.OK);
         } catch (Exception e){
             return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
@@ -47,19 +49,19 @@ public class StudentController {
     }
 
     @GetMapping("/")
-    public ResponseEntity<List<StudentModel>> getStudents(){
+    public ResponseEntity<List<StudentDto>> getStudents(){
         try {
-            List<StudentModel> students = this.studentService.listStudents();
-            return new ResponseEntity<List<StudentModel>>(students, HttpStatus.OK);
+            List<StudentDto> students = this.studentService.listStudents();
+            return new ResponseEntity<List<StudentDto>>(students, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
         }
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<StudentModel> getStudent(@PathVariable Long id){
+    public ResponseEntity<StudentDto> getStudent(@PathVariable Long id){
         try{
-            StudentModel student = this.studentService.getStudent(id);
+            StudentDto student = this.studentService.getStudent(id);
             return new ResponseEntity<>(student, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);

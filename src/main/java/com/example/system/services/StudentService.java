@@ -1,12 +1,13 @@
 package com.example.system.services;
 
+import com.example.system.dtos.StudentDto;
 import com.example.system.models.StudentModel;
 import com.example.system.repositories.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class StudentService {
@@ -34,11 +35,16 @@ public class StudentService {
         }
         return null;
     }
-    public List<StudentModel> listStudents(){
-        return this.studentRepository.findAll();
+    public List<StudentDto> listStudents(){
+            List<StudentModel> students = this.studentRepository.findAll();
+        return students.stream()
+                .map(StudentDto::fromModel)
+                .collect(Collectors.toList());
     }
-    public StudentModel getStudent(Long id){
+    public StudentDto getStudent(Long id){
         Optional<StudentModel> student = this.studentRepository.findById(id);
-        return student.orElse(null);
+        return student.map(StudentDto::fromModel).orElse(null);
     }
+
+
 }
